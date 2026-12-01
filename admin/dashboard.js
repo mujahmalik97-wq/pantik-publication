@@ -2,8 +2,8 @@
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-const SUPABASE_URL = https://rmgemygszvzfzrgalmzz.supabase.co
-const SUPABASE_KEY = sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp
+const SUPABASE_URL = "https://rmgemygszvzfzrgalmzz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -24,12 +24,12 @@ async function periksaAdmin() {
     .maybeSingle();
 
   if (adminError || !admin) {
-    await supabase.auth.signOut();
-    window.location.href = "index.html";
+    console.error("Pemeriksaan admin:", adminError);
+    list.textContent = "Akun tidak memiliki akses admin.";
     return;
   }
 
-  muatKarya();
+  await muatKarya();
 }
 
 async function muatKarya() {
@@ -61,7 +61,7 @@ async function muatKarya() {
       <div>
         <h3>${aman(item.judul)}</h3>
         <small>${aman(item.penulis)} · ${aman(item.kategori)}</small>
-        <p><span class="status">${item.status.toUpperCase()}</span></p>
+        <p><span class="status">${aman(item.status).toUpperCase()}</span></p>
       </div>
       <button data-edit="${item.id}">KELOLA</button>
     </article>
