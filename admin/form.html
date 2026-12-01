@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tambah Karya — PANTIK</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor Karya — PANTIK</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -15,143 +19,289 @@
       font-family: Arial, sans-serif;
     }
 
-    main {
-      max-width: 850px;
-      margin: 55px auto;
-      padding: 25px;
+    header {
+      padding: 22px 6%;
+      background: white;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
     }
 
     .brand {
       font-size: 28px;
       font-weight: 900;
+      letter-spacing: -2px;
     }
 
-    .brand span { color: #e3c000; }
+    .brand span {
+      color: #e3c000;
+    }
+
+    .back {
+      color: #171717;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 45px auto;
+      padding: 0 25px 60px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
 
     h1 {
-      font-size: clamp(38px, 7vw, 60px);
-      margin-bottom: 8px;
+      font-size: clamp(38px, 7vw, 64px);
+      letter-spacing: -3px;
+      margin: 15px 0 10px;
     }
 
-    .description { color: #666; }
+    .description {
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .editor {
+      background: white;
+      border: 1px solid #dedbd0;
+      padding: clamp(20px, 4vw, 40px);
+      margin-top: 35px;
+    }
 
     form {
       display: grid;
-      gap: 20px;
-      margin-top: 35px;
+      gap: 24px;
     }
 
     label {
       display: grid;
-      gap: 9px;
+      gap: 10px;
+      font-size: 13px;
       font-weight: bold;
     }
 
     input, select, textarea {
       width: 100%;
       padding: 15px;
-      border: 1px solid #bbb;
-      background: white;
+      border: 1px solid #d2d0c8;
+      background: #fff;
+      color: #171717;
       font: inherit;
+      font-size: 14px;
       font-weight: normal;
+      border-radius: 0;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #e3c000;
+      border-color: #171717;
     }
 
     textarea {
-      min-height: 230px;
+      min-height: 130px;
       resize: vertical;
-      line-height: 1.7;
+      line-height: 1.8;
+    }
+
+    #isi {
+      min-height: 450px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #777;
+      font-weight: normal;
     }
 
     .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      border-top: 1px solid #eee;
+      padding-top: 25px;
     }
 
     button {
-      padding: 15px 22px;
+      padding: 16px 23px;
       border: 1px solid #171717;
       background: #f5d52e;
+      color: #171717;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button.secondary { background: white; }
+    button.secondary {
+      background: white;
+    }
 
-    #message { color: #555; }
+    button:hover {
+      opacity: .8;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #message {
+      min-height: 20px;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 11px;
+      color: #888;
+      border-top: 1px solid #ddd;
+    }
 
     @media (max-width: 600px) {
-      main { margin: 20px auto; }
-      .actions button { width: 100%; }
+      header {
+        padding: 18px 20px;
+      }
+
+      main {
+        margin: 30px auto;
+        padding: 0 15px 40px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      #isi {
+        min-height: 350px;
+      }
+
+      .actions button {
+        width: 100%;
+      }
     }
   </style>
 </head>
-<body>
-  <main>
-    <div class="brand">PANTIK<span>.</span></div>
 
-    <p>RUANG REDAKSI / PENGELOLAAN KARYA</p>
+<body>
+
+  <header>
+    <div class="brand">PANTIK<span>.</span></div>
+    <a class="back" href="dashboard.html">← KEMBALI KE DASHBOARD</a>
+  </header>
+
+  <main>
+    <p class="eyebrow">RUANG REDAKSI / PENGELOLAAN KARYA</p>
+
     <h1 id="form-title">Tambah Karya.</h1>
+
     <p class="description">
       Setiap lamunan punya kemungkinan untuk menjadi karya.
+      Tuliskan gagasanmu dan biarkan ia menemukan pembacanya.
     </p>
 
-    <form id="karya-form">
-      <label>
-        Judul Karya
-        <input id="judul" required placeholder="Masukkan judul karya">
-      </label>
+    <section class="editor">
+      <form id="karya-form">
 
-      <label>
-        Nama Penulis
-        <input id="penulis" required placeholder="Nama penulis">
-      </label>
+        <label>
+          Judul Karya
+          <input
+            id="judul"
+            type="text"
+            required
+            placeholder="Masukkan judul karya">
+        </label>
 
-      <label>
-        Kategori
-        <select id="kategori" required>
-          <option value="">Pilih kategori</option>
-          <option value="Esai">Esai</option>
-          <option value="Puisi">Puisi</option>
-          <option value="Cerita">Cerita</option>
-          <option value="Seni">Seni</option>
-          <option value="Opini">Opini</option>
-          <option value="Reportase">Reportase</option>
-        </select>
-      </label>
+        <label>
+          Nama Penulis
+          <input
+            id="penulis"
+            type="text"
+            required
+            placeholder="Nama penulis">
+        </label>
 
-      <label>
-        Ringkasan Karya
-        <textarea id="ringkasan" rows="3"
-          placeholder="Ceritakan secara singkat isi karya"></textarea>
-      </label>
+        <label>
+          Kategori
+          <select id="kategori" required>
+            <option value="">Pilih kategori</option>
+            <option value="Esai">Esai</option>
+            <option value="Puisi">Puisi</option>
+            <option value="Cerita">Cerita</option>
+            <option value="Seni">Seni</option>
+            <option value="Opini">Opini</option>
+            <option value="Reportase">Reportase</option>
+          </select>
+        </label>
 
-      <label>
-        Isi Karya
-        <textarea id="isi" required
-          placeholder="Mulai tulis karya di sini..."></textarea>
-      </label>
+        <label>
+          Ringkasan Karya
+          <textarea
+            id="ringkasan"
+            rows="3"
+            placeholder="Ceritakan secara singkat isi karya"></textarea>
+          <span class="hint">
+            Ringkasan akan membantu pembaca mengenali isi tulisan.
+          </span>
+        </label>
 
-      <label>
-        Tautan Gambar Sampul (opsional)
-        <input id="gambar" type="url"
-          placeholder="https://alamat-gambar.jpg">
-      </label>
+        <label>
+          Isi Karya
+          <textarea
+            id="isi"
+            required
+            placeholder="Mulai tulis karya di sini..."></textarea>
+          <span class="hint">
+            Pisahkan paragraf menggunakan baris baru.
+          </span>
+        </label>
 
-      <div class="actions">
-        <button type="button" class="secondary" id="simpan-draf">
-          SIMPAN DRAF
-        </button>
+        <label>
+          Tautan Gambar Sampul
+          <input
+            id="gambar"
+            type="url"
+            placeholder="https://alamat-gambar.jpg">
+          <span class="hint">
+            Opsional. Gunakan tautan gambar yang dapat diakses publik.
+          </span>
+        </label>
 
-        <button type="button" id="terbitkan">
-          TERBITKAN KARYA ↗
-        </button>
-      </div>
+        <div class="actions">
+          <button
+            type="button"
+            class="secondary"
+            id="simpan-draf">
+            SIMPAN DRAF
+          </button>
 
-      <p id="message" aria-live="polite"></p>
-    </form>
+          <button
+            type="button"
+            id="terbitkan">
+            TERBITKAN KARYA ↗
+          </button>
+        </div>
+
+        <p id="message" aria-live="polite"></p>
+
+      </form>
+    </section>
   </main>
 
+  <footer>
+    PANTIK — SPACE FOR IDEAS AND MOVEMENT
+  </footer>
+
   <script type="module" src="form.js"></script>
+
 </body>
 </html>
