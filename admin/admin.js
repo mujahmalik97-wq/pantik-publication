@@ -3,8 +3,8 @@ import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 // KONFIGURASI SUPABASE
-const SUPABASE_URL = "MASUKKAN_PROJECT_URL";
-const SUPABASE_KEY = "MASUKKAN_PUBLISHABLE_KEY";
+const SUPABASE_URL = https://rmgemygszvzfzrgalmzz.supabase.co
+const SUPABASE_KEY = sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp
 
 const supabase = createClient(
   SUPABASE_URL, https://rmgemygszvzfzrgalmzz.supabase.co
