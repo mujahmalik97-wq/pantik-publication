@@ -1,10 +1,17 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* =================================
+   PANTIK — DASAR
+================================= */
+
 :root {
   --kuning: #f5d52e;
   --hitam: #171717;
   --putih: #f8f7f2;
+  --abu: #efeee8;
+  --abu-teks: #666;
+  --garis: #ddd9cd;
 }
 
 * {
@@ -28,13 +35,25 @@ a {
   text-decoration: none;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* =================================
+   NAVIGASI
+================================= */
+
 .navbar {
   min-height: 78px;
   padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #ddd9cd;
+  border-bottom: 1px solid var(--garis);
+  gap: 20px;
 }
 
 .logo {
@@ -44,7 +63,8 @@ a {
   letter-spacing: -2px;
 }
 
-.logo span, .section-heading h2 span,
+.logo span,
+.section-heading h2 span,
 .archive h2 span {
   color: #d4b500;
 }
@@ -60,13 +80,27 @@ a {
   text-decoration: underline;
 }
 
-.nav-button, .black-button {
+.nav-button,
+.black-button {
+  display: inline-block;
   background: var(--hitam);
   color: white;
   padding: 13px 19px;
   font-size: 12px;
   font-weight: 700;
+  border: 1px solid var(--hitam);
+  transition: .2s;
 }
+
+.nav-button:hover,
+.black-button:hover {
+  background: var(--kuning);
+  color: var(--hitam);
+}
+
+/* =================================
+   HERO
+================================= */
 
 .hero {
   position: relative;
@@ -74,9 +108,17 @@ a {
   min-height: 590px;
   background: var(--kuning);
   overflow: hidden;
+  isolation: isolate;
+  perspective: 1000px;
 }
 
-.eyebrow, .section-label {
+.hero > *:not(.hero-scene) {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow,
+.section-label {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -111,6 +153,7 @@ a {
 .yellow-button {
   display: inline-block;
   background: var(--putih);
+  color: var(--hitam);
   border: 1px solid var(--hitam);
   padding: 16px 23px;
   font-size: 12px;
@@ -134,76 +177,9 @@ a {
   transform: rotate(9deg);
 }
 
-.intro {
-  padding: 110px 12%;
-}
-
-.intro h2 {
-  max-width: 850px;
-  font-size: clamp(36px, 6vw, 72px);
-  line-height: 1.05;
-  letter-spacing: -3px;
-  margin: 45px 0 30px;
-}
-
-.intro h2 span {
-  background: var(--kuning);
-}
-
-.intro-text {
-  max-width: 550px;
-  font-size: 15px;
-  line-height: 1.9;
-  color: #555;
-}
-
-.works {
-  padding: 80px 8%;
-  background: #efeee8;
-}
-
-.section-heading h2, .archive h2,
-.contribute h2 {
-  font-size: clamp(45px, 8vw, 95px);
-  line-height: .9;
-  letter-spacing: -5px;
-  margin: 35px 0 55px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.category {
-  min-height: 240px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: .2s;
-}
-
-.category:hover {
-  transform: translateY(-5px);
-}
-
-.category span {
-  
 /* =================================
-   PANTIK — INTERAKSI 3D
+   HERO — INTERAKSI 3D
 ================================= */
-
-.hero {
-  isolation: isolate;
-  perspective: 1000px;
-}
-
-.hero > *:not(.hero-scene) {
-  position: relative;
-  z-index: 2;
-}
 
 .hero-scene {
   position: absolute;
@@ -234,7 +210,7 @@ a {
 
 .orbit-two {
   inset: 25%;
-  border-color: rgba(255,255,255,.8);
+  border-color: rgba(255, 255, 255, .8);
   animation: orbit-two 9s linear infinite;
 }
 
@@ -243,15 +219,15 @@ a {
   display: grid;
   place-items: center;
   font-weight: 900;
-  box-shadow: 12px 15px 0 rgba(23,23,23,.12);
+  box-shadow: 12px 15px 0 rgba(23, 23, 23, .12);
   transform-style: preserve-3d;
 }
 
 .object-one {
   width: 130px;
   height: 130px;
-  background: #171717;
-  color: #f5d52e;
+  background: var(--hitam);
+  color: var(--kuning);
   font-size: 75px;
   left: 12%;
   top: 25%;
@@ -262,8 +238,8 @@ a {
 .object-two {
   width: 145px;
   height: 75px;
-  background: #f8f7f2;
-  color: #171717;
+  background: var(--putih);
+  color: var(--hitam);
   font-size: 24px;
   right: 5%;
   top: 52%;
@@ -274,8 +250,8 @@ a {
 .object-three {
   width: 85px;
   height: 85px;
-  background: #171717;
-  color: #f5d52e;
+  background: var(--hitam);
+  color: var(--kuning);
   font-size: 65px;
   right: 25%;
   top: 5%;
@@ -284,103 +260,109 @@ a {
 }
 
 @keyframes orbit-one {
-  from { transform: rotateX(65deg) rotateZ(0deg); }
-  to { transform: rotateX(65deg) rotateZ(360deg); }
+  from {
+    transform: rotateX(65deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(65deg) rotateZ(360deg);
+  }
 }
 
 @keyframes orbit-two {
-  from { transform: rotateY(65deg) rotateZ(360deg); }
-  to { transform: rotateY(65deg) rotateZ(0deg); }
+  from {
+    transform: rotateY(65deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(65deg) rotateZ(0deg);
+  }
 }
 
 @keyframes float-one {
-  50% { translate: 0 -18px; }
+  50% {
+    translate: 0 -18px;
+  }
 }
 
 @keyframes float-two {
-  50% { translate: 0 15px; }
+  50% {
+    translate: 0 15px;
+  }
 }
 
 @keyframes float-three {
-  50% { translate: 0 -22px; }
+  50% {
+    translate: 0 -22px;
+  }
 }
 
-/* Kartu karya dengan perspektif */
+/* =================================
+   TENTANG PANTIK
+================================= */
+
+.intro {
+  padding: 110px 12%;
+}
+
+.intro h2 {
+  max-width: 850px;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 45px 0 30px;
+}
+
+.intro h2 span {
+  background: var(--kuning);
+}
+
+.intro-text {
+  max-width: 550px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #555;
+}
+
+/* =================================
+   RUANG KARYA
+================================= */
+
+.works {
+  padding: 80px 8%;
+  background: var(--abu);
+}
+
+.section-heading h2,
+.archive h2,
+.contribute h2 {
+  font-size: clamp(45px, 8vw, 95px);
+  line-height: .9;
+  letter-spacing: -5px;
+  margin: 35px 0 55px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
 
 .category {
+  min-height: 240px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .2s ease, box-shadow .2s ease;
   transform-style: preserve-3d;
   perspective: 800px;
-  transition: transform .2s ease, box-shadow .2s ease;
   will-change: transform;
 }
 
 .category:hover {
-  box-shadow: 12px 15px 0 rgba(0,0,0,.13);
+  box-shadow: 12px 15px 0 rgba(0, 0, 0, .13);
 }
 
-.category h3,
-.category p,
-.category > span {
-  transform: translateZ(18px);
-}
-
-/* Efek muncul ketika halaman digulir */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Responsif */
-
-@media (max-width: 700px) {
-  .hero-scene {
-    width: 230px;
-    height: 230px;
-    right: -15px;
-    top: 20%;
-    opacity: .65;
-  }
-
-  .object-one {
-    width: 75px;
-    height: 75px;
-    font-size: 45px;
-  }
-
-  .object-two {
-    width: 90px;
-    height: 48px;
-    font-size: 15px;
-  }
-
-  .object-three {
-    width: 55px;
-    height: 55px;
-    font-size: 40px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
+.category span {
   font-size: 11px;
   font-weight: 800;
 }
@@ -399,6 +381,12 @@ a {
   font-size: 13px;
 }
 
+.category h3,
+.category p,
+.category > span {
+  transform: translateZ(18px);
+}
+
 .cat-yellow {
   background: var(--kuning);
 }
@@ -412,6 +400,10 @@ a {
   background: white;
   border: 1px solid #ddd;
 }
+
+/* =================================
+   ARSIP — BERANDA
+================================= */
 
 .archive {
   padding: 110px 12%;
@@ -428,6 +420,10 @@ a {
   color: #555;
   margin-bottom: 30px;
 }
+
+/* =================================
+   KIRIM KARYA
+================================= */
 
 .contribute {
   padding: 100px 10%;
@@ -448,6 +444,14 @@ a {
   color: var(--hitam);
 }
 
+.contribute .yellow-button:hover {
+  background: white;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
 footer {
   padding: 45px 8%;
   display: flex;
@@ -462,80 +466,28 @@ footer p {
   color: #777;
 }
 
-@media (max-width: 700px) {
-  .navbar {
-    padding: 18px 5%;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
+/* =================================
+   ANIMASI SCROLL
+================================= */
 
-  .navbar nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .navbar nav a {
-    font-size: 11px;
-  }
-
-  .nav-button {
-    padding: 10px;
-    font-size: 10px;
-  }
-
-  .hero {
-    padding: 85px 7% 60px;
-    min-height: 530px;
-  }
-
-  .hero h1 {
-    letter-spacing: -5px;
-    margin: 75px 0 35px;
-  }
-
-  .hero-bottom {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .hero-stamp {
-    right: 8%;
-    top: 20px;
-  }
-
-  .intro, .archive {
-    padding: 75px 7%;
-  }
-
-  .works {
-    padding: 70px 5%;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .category {
-    min-height: 190px;
-  }
-
-  .contribute {
-    padding: 75px 7%;
-  }
-
-  footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s ease;
 }
 
-/* HALAMAN ARSIP PANTIK */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =================================
+   HALAMAN ARSIP PANTIK
+================================= */
 
 .archive-page {
   padding: 100px 9%;
-  background: #f5d52e;
+  background: var(--kuning);
 }
 
 .archive-page h1 {
@@ -585,40 +537,22 @@ footer p {
 }
 
 .archive-item > a {
-  background: #f5d52e;
+  background: var(--kuning);
   padding: 13px 18px;
+  transition: .2s;
 }
 
 .archive-item > a:hover {
-  background: #171717;
+  background: var(--hitam);
   color: white;
 }
 
-@media (max-width: 600px) {
-  .archive-page {
-    padding: 75px 7%;
-  }
-
-  .archive-list {
-    padding: 65px 7%;
-  }
-
-  .archive-item {
-    grid-template-columns: 1fr auto;
-    gap: 15px;
-  }
-
-  .archive-item > span {
-    grid-column: 1 / -1;
-  }
-}
-
 /* =================================
-   PANTIK — RUANG BACA
+   HALAMAN BACA KARYA
 ================================= */
 
 .reading-page {
-  background: #f8f7f2;
+  background: var(--putih);
 }
 
 .article-header {
@@ -652,7 +586,7 @@ footer p {
 
 .cover-art {
   min-height: 420px;
-  background: #f5d52e;
+  background: var(--kuning);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -708,7 +642,7 @@ footer p {
 }
 
 .article-quote {
-  background: #f5d52e;
+  background: var(--kuning);
   padding: 35px;
   font-size: 30px;
   font-weight: 900;
@@ -729,7 +663,7 @@ footer p {
 }
 
 .article-back {
-  background: #171717;
+  background: var(--hitam);
   color: white;
   padding: 70px 12%;
 }
@@ -741,14 +675,133 @@ footer p {
 
 .article-back a {
   display: inline-block;
-  background: #f5d52e;
-  color: #171717;
+  background: var(--kuning);
+  color: var(--hitam);
   padding: 16px 22px;
   font-size: 12px;
   font-weight: 900;
 }
 
+/* =================================
+   RESPONSIF — TABLET DAN PONSEL
+================================= */
+
 @media (max-width: 700px) {
+  .navbar {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar nav a {
+    font-size: 11px;
+  }
+
+  .nav-button {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 85px 7% 60px;
+    min-height: 530px;
+  }
+
+  .hero h1 {
+    letter-spacing: -5px;
+    margin: 75px 0 35px;
+  }
+
+  .hero-bottom {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .hero-stamp {
+    right: 8%;
+    top: 20px;
+  }
+
+  .hero-scene {
+    width: 230px;
+    height: 230px;
+    right: -15px;
+    top: 20%;
+    opacity: .65;
+  }
+
+  .object-one {
+    width: 75px;
+    height: 75px;
+    font-size: 45px;
+  }
+
+  .object-two {
+    width: 90px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .object-three {
+    width: 55px;
+    height: 55px;
+    font-size: 40px;
+  }
+
+  .intro,
+  .archive {
+    padding: 75px 7%;
+  }
+
+  .works {
+    padding: 70px 5%;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category {
+    min-height: 190px;
+  }
+
+  .contribute {
+    padding: 75px 7%;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .archive-page {
+    padding: 75px 7%;
+  }
+
+  .archive-page h1 {
+    letter-spacing: -5px;
+  }
+
+  .archive-list {
+    padding: 65px 7%;
+  }
+
+  .archive-item {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+  }
+
+  .archive-item > span {
+    grid-column: 1 / -1;
+  }
+
   .article-header {
     padding: 75px 7% 45px;
   }
@@ -792,3 +845,22 @@ footer p {
   }
 }
 
+/* =================================
+   AKSESIBILITAS — REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
