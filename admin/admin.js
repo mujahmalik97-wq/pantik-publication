@@ -9,8 +9,8 @@ const SUPABASE_KEY = "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
 
 // HUBUNGKAN SUPABASE
 const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_URL, "https://rmgemygszvzfzrgalmzz.supabase.co";
+  SUPABASE_KEY "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
 );
 
 // FORM LOGIN
