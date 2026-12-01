@@ -3,10 +3,16 @@ import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 // KONFIGURASI SUPABASE
-const SUPABASE_URL = "https://rmgemygszvzfzrgalmzz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
+const SUPABASE_URL =
+  "https://rmgemygszvzfzrgalmzz.supabase.co";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+  "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 // ELEMEN FORM
 const form = document.getElementById("karya-form");
@@ -17,12 +23,13 @@ const tombolTerbit = document.getElementById("terbitkan");
 const params = new URLSearchParams(window.location.search);
 const editId = params.get("id");
 
-let karyaLama = null;
 let sedangMenyimpan = false;
+let adminValid = false;
 
-// PEMERIKSAAN ADMIN
+// MEMERIKSA AKSES ADMIN
 async function periksaAdmin() {
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const { data: { user }, error } =
+    await supabase.auth.getUser();
 
   if (error || !user) {
     window.location.href = "index.html";
@@ -36,7 +43,9 @@ async function periksaAdmin() {
     .maybeSingle();
 
   if (adminError || !admin) {
-    message.textContent = "Akun tidak memiliki akses admin.";
+    message.textContent =
+      "Akun tidak memiliki akses redaksi.";
+    form.hidden = true;
     return false;
   }
 
@@ -72,19 +81,19 @@ async function cariSlugTersedia(judul) {
     const { data, error } = await query.maybeSingle();
 
     if (error) {
-      throw new Error("Gagal memeriksa slug: " + error.message);
+      throw new Error(
+        "Gagal memeriksa slug: " + error.message
+      );
     }
 
-    if (!data) {
-      return slug;
-    }
+    if (!data) return slug;
 
     slug = `${slugDasar}-${nomor}`;
     nomor++;
   }
 }
 
-// MEMUAT KARYA UNTUK DIEDIT
+// MEMUAT KARYA LAMA UNTUK DIEDIT
 async function muatKaryaLama() {
   if (!editId) return;
 
@@ -95,36 +104,65 @@ async function muatKaryaLama() {
     .single();
 
   if (error) {
-    message.textContent = "Karya gagal dimuat: " + error.message;
+    message.textContent =
+      "Karya gagal dimuat: " + error.message;
+    form.hidden = true;
     return;
   }
 
-  karyaLama = data;
+  document.getElementById("form-title").textContent =
+    "Edit Karya.";
 
-  document.getElementById("form-title").textContent = "Edit Karya";
+  document.getElementById("judul").value =
+    data.judul || "";
 
-  document.getElementById("judul").value = data.judul || "";
-  document.getElementById("penulis").value = data.penulis || "";
-  document.getElementById("kategori").value = data.kategori || "";
-  document.getElementById("ringkasan").value = data.ringkasan || "";
-  document.getElementById("isi").value = data.isi || "";
-  document.getElementById("gambar").value = data.gambar_url || "";
+  document.getElementById("penulis").value =
+    data.penulis || "";
+
+  document.getElementById("kategori").value =
+    data.kategori || "";
+
+  document.getElementById("ringkasan").value =
+    data.ringkasan || "";
+
+  document.getElementById("isi").value =
+    data.isi || "";
+
+  document.getElementById("gambar").value =
+    data.gambar_url || "";
+}
+
+// MENGAMBIL DATA FORM
+function ambilDataForm() {
+  return {
+    judul: document.getElementById("judul").value.trim(),
+    penulis: document.getElementById("penulis").value.trim(),
+    kategori: document.getElementById("kategori").value,
+    ringkasan: document.getElementById("ringkasan").value.trim(),
+    isi: document.getElementById("isi").value.trim(),
+    gambar: document.getElementById("gambar").value.trim()
+  };
 }
 
 // MENYIMPAN KARYA
 async function simpan(status) {
-  if (sedangMenyimpan) return;
+  if (sedangMenyimpan || !adminValid) return;
 
-  const judul = document.getElementById("judul").value.trim();
-  const penulis = document.getElementById("penulis").value.trim();
-  const kategori = document.getElementById("kategori").value;
-  const ringkasan = document.getElementById("ringkasan").value.trim();
-  const isi = document.getElementById("isi").value.trim();
-  const gambar = document.getElementById("gambar").value.trim();
+  const data = ambilDataForm();
 
-  if (!judul || !penulis || !kategori || !isi) {
+  if (
+    !data.judul ||
+    !data.penulis ||
+    !data.kategori ||
+    !data.isi
+  ) {
     message.textContent =
       "Lengkapi judul, penulis, kategori, dan isi karya.";
+    return;
+  }
+
+  if (!["esai", "puisi", "seni", "cerita"].includes(data.kategori)) {
+    message.textContent = "Kategori karya tidak valid.";
     return;
   }
 
@@ -132,50 +170,52 @@ async function simpan(status) {
   tombolDraf.disabled = true;
   tombolTerbit.disabled = true;
 
-  message.textContent = "Sedang menyimpan...";
+  message.textContent = "Sedang menyimpan karya...";
 
   try {
-    const slug = await cariSlugTersedia(judul);
+    const slug = await cariSlugTersedia(data.judul);
 
     const dataKarya = {
-      judul,
+      judul: data.judul,
       slug,
-      penulis,
-      kategori,
-      ringkasan,
-      isi,
-      gambar_url: gambar || null,
+      penulis: data.penulis,
+      kategori: data.kategori,
+      ringkasan: data.ringkasan,
+      isi: data.isi,
+      gambar_url: data.gambar || null,
       status,
       updated_at: new Date().toISOString()
     };
 
-    let result;
+    let hasil;
 
     if (editId) {
-      result = await supabase
+      hasil = await supabase
         .from("karya")
         .update(dataKarya)
         .eq("id", editId);
     } else {
-      result = await supabase
+      hasil = await supabase
         .from("karya")
         .insert(dataKarya);
     }
 
-    if (result.error) {
-      throw new Error(result.error.message);
+    if (hasil.error) {
+      throw new Error(hasil.error.message);
     }
 
     message.textContent = status === "terbit"
       ? "Karya berhasil diterbitkan!"
       : "Draf berhasil disimpan!";
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       window.location.href = "dashboard.html";
     }, 1200);
 
   } catch (error) {
-    message.textContent = "Gagal menyimpan: " + error.message;
+    message.textContent =
+      "Gagal menyimpan: " + error.message;
+
     sedangMenyimpan = false;
     tombolDraf.disabled = false;
     tombolTerbit.disabled = false;
@@ -192,14 +232,14 @@ tombolTerbit.addEventListener("click", () => {
   simpan("terbit");
 });
 
-// MENCEGAH FORM MELAKUKAN RELOAD
+// MENCEGAH RELOAD FORM
 form.addEventListener("submit", event => {
   event.preventDefault();
 });
 
-// MULAI
+// MEMULAI FORM
 async function mulai() {
-  const adminValid = await periksaAdmin();
+  adminValid = await periksaAdmin();
 
   if (adminValid) {
     await muatKaryaLama();
