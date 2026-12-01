@@ -530,3 +530,86 @@ footer p {
     flex-direction: column;
   }
 }
+
+/* HALAMAN ARSIP PANTIK */
+
+.archive-page {
+  padding: 100px 9%;
+  background: #f5d52e;
+}
+
+.archive-page h1 {
+  font-size: clamp(70px, 13vw, 150px);
+  line-height: .85;
+  letter-spacing: -8px;
+  margin: 65px 0 35px;
+}
+
+.archive-page h1 span {
+  color: white;
+}
+
+.archive-description {
+  max-width: 430px;
+  line-height: 1.8;
+}
+
+.archive-list {
+  padding: 80px 9%;
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  gap: 25px;
+  align-items: center;
+  padding: 30px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.archive-item > span,
+.archive-item > a {
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.archive-item h2 {
+  font-size: clamp(20px, 3vw, 34px);
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.archive-item p {
+  font-size: 13px;
+  color: #777;
+}
+
+.archive-item > a {
+  background: #f5d52e;
+  padding: 13px 18px;
+}
+
+.archive-item > a:hover {
+  background: #171717;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .archive-page {
+    padding: 75px 7%;
+  }
+
+  .archive-list {
+    padding: 65px 7%;
+  }
+
+  .archive-item {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+  }
+
+  .archive-item > span {
+    grid-column: 1 / -1;
+  }
+}
+
