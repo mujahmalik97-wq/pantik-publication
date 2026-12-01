@@ -190,6 +190,197 @@ a {
 }
 
 .category span {
+  
+/* =================================
+   PANTIK — INTERAKSI 3D
+================================= */
+
+.hero {
+  isolation: isolate;
+  perspective: 1000px;
+}
+
+.hero > *:not(.hero-scene) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-scene {
+  position: absolute;
+  z-index: 1;
+  width: 420px;
+  height: 420px;
+  right: 5%;
+  top: 15%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--scene-x, 0deg))
+    rotateY(var(--scene-y, 0deg));
+  transition: transform .2s ease-out;
+}
+
+.scene-orbit {
+  position: absolute;
+  inset: 12%;
+  border: 2px solid rgba(23, 23, 23, .35);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.orbit-one {
+  animation: orbit-one 12s linear infinite;
+}
+
+.orbit-two {
+  inset: 25%;
+  border-color: rgba(255,255,255,.8);
+  animation: orbit-two 9s linear infinite;
+}
+
+.floating-object {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  box-shadow: 12px 15px 0 rgba(23,23,23,.12);
+  transform-style: preserve-3d;
+}
+
+.object-one {
+  width: 130px;
+  height: 130px;
+  background: #171717;
+  color: #f5d52e;
+  font-size: 75px;
+  left: 12%;
+  top: 25%;
+  transform: translateZ(65px) rotate(-12deg);
+  animation: float-one 5s ease-in-out infinite;
+}
+
+.object-two {
+  width: 145px;
+  height: 75px;
+  background: #f8f7f2;
+  color: #171717;
+  font-size: 24px;
+  right: 5%;
+  top: 52%;
+  transform: translateZ(100px) rotate(8deg);
+  animation: float-two 6s ease-in-out infinite;
+}
+
+.object-three {
+  width: 85px;
+  height: 85px;
+  background: #171717;
+  color: #f5d52e;
+  font-size: 65px;
+  right: 25%;
+  top: 5%;
+  transform: translateZ(140px);
+  animation: float-three 4s ease-in-out infinite;
+}
+
+@keyframes orbit-one {
+  from { transform: rotateX(65deg) rotateZ(0deg); }
+  to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-two {
+  from { transform: rotateY(65deg) rotateZ(360deg); }
+  to { transform: rotateY(65deg) rotateZ(0deg); }
+}
+
+@keyframes float-one {
+  50% { translate: 0 -18px; }
+}
+
+@keyframes float-two {
+  50% { translate: 0 15px; }
+}
+
+@keyframes float-three {
+  50% { translate: 0 -22px; }
+}
+
+/* Kartu karya dengan perspektif */
+
+.category {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  transition: transform .2s ease, box-shadow .2s ease;
+  will-change: transform;
+}
+
+.category:hover {
+  box-shadow: 12px 15px 0 rgba(0,0,0,.13);
+}
+
+.category h3,
+.category p,
+.category > span {
+  transform: translateZ(18px);
+}
+
+/* Efek muncul ketika halaman digulir */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsif */
+
+@media (max-width: 700px) {
+  .hero-scene {
+    width: 230px;
+    height: 230px;
+    right: -15px;
+    top: 20%;
+    opacity: .65;
+  }
+
+  .object-one {
+    width: 75px;
+    height: 75px;
+    font-size: 45px;
+  }
+
+  .object-two {
+    width: 90px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .object-three {
+    width: 55px;
+    height: 55px;
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
   font-size: 11px;
   font-weight: 800;
 }
