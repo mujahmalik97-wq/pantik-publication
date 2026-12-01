@@ -2,15 +2,39 @@
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-const SUPABASE_URL = "https://rmgemygszvzfzrgalmzz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
+// KONFIGURASI SUPABASE
+const SUPABASE_URL =
+  "https://rmgemygszvzfzrgalmzz.supabase.co";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+  "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
 
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ELEMEN DASHBOARD
 const list = document.getElementById("work-list");
+const totalKarya = document.getElementById("total-karya");
+const totalDraf = document.getElementById("total-draf");
+const totalTerbit = document.getElementById("total-terbit");
 
+// MENGAMANKAN TEKS
+function aman(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// MEMERIKSA HAK AKSES ADMIN
 async function periksaAdmin() {
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const { data: { user }, error } =
+    await supabase.auth.getUser();
 
   if (error || !user) {
     window.location.href = "index.html";
@@ -24,7 +48,6 @@ async function periksaAdmin() {
     .maybeSingle();
 
   if (adminError || !admin) {
-    console.error("Pemeriksaan admin:", adminError);
     list.textContent = "Akun tidak memiliki akses admin.";
     return;
   }
@@ -32,27 +55,39 @@ async function periksaAdmin() {
   await muatKarya();
 }
 
+// MEMUAT SEMUA KARYA
 async function muatKarya() {
+  list.textContent = "Memuat karya...";
+
   const { data, error } = await supabase
     .from("karya")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "Gagal memuat karya: " + error.message;
+    list.textContent =
+      "Gagal memuat karya: " + error.message;
     return;
   }
 
   const karya = data || [];
 
-  document.getElementById("total-karya").textContent = karya.length;
-  document.getElementById("total-draf").textContent =
-    karya.filter(item => item.status === "draf").length;
-  document.getElementById("total-terbit").textContent =
-    karya.filter(item => item.status === "terbit").length;
+  totalKarya.textContent = karya.length;
+
+  totalDraf.textContent = karya.filter(
+    item => item.status === "draf"
+  ).length;
+
+  totalTerbit.textContent = karya.filter(
+    item => item.status === "terbit"
+  ).length;
 
   if (karya.length === 0) {
-    list.innerHTML = '<div class="empty">Belum ada karya. Mulai dengan menambahkan karya pertama.</div>';
+    list.innerHTML = `
+      <div class="empty">
+        Belum ada karya. Mulai dengan menambahkan karya pertama.
+      </div>
+    `;
     return;
   }
 
@@ -60,37 +95,92 @@ async function muatKarya() {
     <article class="work">
       <div>
         <h3>${aman(item.judul)}</h3>
-        <small>${aman(item.penulis)} · ${aman(item.kategori)}</small>
-        <p><span class="status">${aman(item.status).toUpperCase()}</span></p>
+        <small>
+          ${aman(item.penulis)} · ${aman(item.kategori)}
+        </small>
+        <p>
+          <span class="status">
+            ${aman(item.status).toUpperCase()}
+          </span>
+        </p>
       </div>
-      <button data-edit="${item.id}">KELOLA</button>
+
+      <div class="work-actions">
+        <button
+          type="button"
+          data-edit="${aman(item.id)}"
+        >
+          EDIT
+        </button>
+
+        <button
+          type="button"
+          data-delete="${aman(item.id)}"
+        >
+          HAPUS
+        </button>
+      </div>
     </article>
   `).join("");
 
+  // TOMBOL EDIT
   list.querySelectorAll("[data-edit]").forEach(button => {
     button.addEventListener("click", () => {
-      window.location.href = `form.html?id=${button.dataset.edit}`;
+      window.location.href =
+        `form.html?id=${encodeURIComponent(button.dataset.edit)}`;
+    });
+  });
+
+  // TOMBOL HAPUS
+  list.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", async () => {
+      await hapusKarya(button.dataset.delete, button);
     });
   });
 }
 
-function aman(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+// MENGHAPUS KARYA
+async function hapusKarya(id, button) {
+  const setuju = window.confirm(
+    "Apakah kamu yakin ingin menghapus karya ini? Tindakan ini tidak dapat dibatalkan."
+  );
+
+  if (!setuju) return;
+
+  button.disabled = true;
+  button.textContent = "MENGHAPUS...";
+
+  const { error } = await supabase
+    .from("karya")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Gagal menghapus karya: " + error.message);
+    button.disabled = false;
+    button.textContent = "HAPUS";
+    return;
+  }
+
+  alert("Karya berhasil dihapus.");
+
+  await muatKarya();
 }
 
-document.getElementById("tambah-karya").addEventListener("click", () => {
-  window.location.href = "form.html";
-});
+// TOMBOL TAMBAH KARYA
+document
+  .getElementById("tambah-karya")
+  .addEventListener("click", () => {
+    window.location.href = "form.html";
+  });
 
-document.getElementById("logout").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  window.location.href = "index.html";
-});
+// TOMBOL KELUAR
+document
+  .getElementById("logout")
+  .addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    window.location.href = "index.html";
+  });
 
+// MULAI DASHBOARD
 periksaAdmin();
