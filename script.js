@@ -7,7 +7,7 @@ const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-// Efek perspektif pada objek utama
+// EFEK PERSPEKTIF PADA HERO
 const hero = document.querySelector(".hero");
 const scene = document.querySelector(".hero-scene");
 
@@ -16,6 +16,8 @@ if (hero && scene && !reducedMotion) {
     if (event.pointerType === "touch") return;
 
     const rect = hero.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
 
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -33,13 +35,15 @@ if (hero && scene && !reducedMotion) {
   });
 }
 
-// Efek 3D pada kartu karya
+// EFEK 3D PADA KARTU KATEGORI
 if (!reducedMotion) {
   document.querySelectorAll(".category").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
 
       const rect = card.getBoundingClientRect();
+
+      if (!rect.width || !rect.height) return;
 
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
@@ -57,7 +61,7 @@ if (!reducedMotion) {
   });
 }
 
-// Animasi saat bagian halaman masuk ke layar
+// ANIMASI SAAT BAGIAN HALAMAN MASUK KE LAYAR
 const revealItems = document.querySelectorAll(
   ".intro, .works, .archive, .contribute"
 );
@@ -70,11 +74,17 @@ if ("IntersectionObserver" in window && !reducedMotion) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, {
+    threshold: 0.12
+  });
 
   revealItems.forEach((item) => {
     item.classList.add("reveal");
     observer.observe(item);
+  });
+} else {
+  revealItems.forEach((item) => {
+    item.classList.add("visible");
   });
 }
 
