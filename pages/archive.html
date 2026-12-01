@@ -4,68 +4,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Arsip karya PANTIK. Ruang untuk menyimpan gagasan, tulisan, puisi, dan karya seni.">
+
   <title>Arsip Karya — PANTIK</title>
+
   <link rel="stylesheet" href="../style.css">
 </head>
+
 <body>
 
-<header class="navbar">
-  <a href="../index.html" class="logo">PANTIK<span>.</span></a>
-  <nav>
-    <a href="../index.html">Beranda</a>
-    <a href="#arsip">Arsip</a>
-    <a href="../index.html#tentang">Tentang</a>
-  </nav>
-  <a href="../index.html#kontribusi" class="nav-button">Kirim Karya ↗</a>
-</header>
+  <!-- NAVIGASI -->
+  <header class="navbar">
+    <a href="../index.html" class="logo">
+      PANTIK<span>.</span>
+    </a>
 
-<main>
-  <section class="archive-page">
-    <p class="section-label">PANTIK / RUANG DOKUMENTASI</p>
-    <h1>ARSIP<br>KARYA<span>.</span></h1>
-    <p class="archive-description">
-      Segala yang pernah dipikirkan, dituliskan,
-      dan diciptakan memiliki tempat di sini.
-    </p>
-  </section>
+    <nav>
+      <a href="../index.html">Beranda</a>
+      <a href="#arsip">Arsip</a>
+      <a href="../index.html#tentang">Tentang</a>
+    </nav>
 
-  <section class="archive-list" id="arsip">
-    <p class="section-label">DAFTAR TERBITAN / 2026</p>
+    <a href="../index.html#kontribusi" class="nav-button">
+      Kirim Karya ↗
+    </a>
+  </header>
 
-    <div class="archive-item">
-      <span>01 / ESAI</span>
-      <div>
-        <h2>Ruang untuk Berpikir dan Bertanya</h2>
-        <p>Contoh karya — ganti dengan tulisan asli PANTIK.</p>
+  <main>
+
+    <!-- PEMBUKA ARSIP -->
+    <section class="archive-page">
+      <p class="section-label">
+        PANTIK / RUANG DOKUMENTASI
+      </p>
+
+      <h1>
+        ARSIP<br>
+        KARYA<span>.</span>
+      </h1>
+
+      <p class="archive-description">
+        Segala yang pernah dipikirkan, dituliskan,
+        dan diciptakan memiliki tempat di sini.
+        Sebuah ruang untuk merawat gagasan dan
+        mendokumentasikan karya.
+      </p>
+    </section>
+
+    <!-- DAFTAR KARYA -->
+    <section class="archive-list" id="arsip">
+
+      <p class="section-label">
+        DAFTAR TERBITAN / PANTIK
+      </p>
+
+      <div class="archive-toolbar">
+        <p id="archive-count">
+          Memuat arsip...
+        </p>
+
+        <select id="filter-kategori" aria-label="Filter kategori karya">
+          <option value="semua">Semua Kategori</option>
+          <option value="esai">Esai</option>
+          <option value="puisi">Puisi</option>
+          <option value="seni">Seni</option>
+          <option value="cerita">Cerita</option>
+        </select>
       </div>
-      <a href="article.html">BACA ↗</a>
-    </div>
 
-    <div class="archive-item">
-      <span>02 / PUISI</span>
-      <div>
-        <h2>Hal-Hal yang Tidak Sempat Diucapkan</h2>
-        <p>Contoh karya — ganti dengan puisi asli.</p>
+      <div id="archive-items" aria-live="polite">
+
+        <div class="archive-empty">
+          Sedang memuat karya PANTIK...
+        </div>
+
       </div>
-      <a href="article.html">BACA ↗</a>
-    </div>
 
-    <div class="archive-item">
-      <span>03 / SENI</span>
-      <div>
-        <h2>Melihat Dunia dari Sudut Berbeda</h2>
-        <p>Contoh karya — ganti dengan karya visual.</p>
-      </div>
-      <a href="article.html">BACA ↗</a>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <a href="../index.html" class="logo">PANTIK<span>.</span></a>
-  <p>Merawat lamunan menjadi karya.</p>
-  <p>© 2026 PANTIK.</p>
-</footer>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="../index.html" class="logo">
+      PANTIK<span>.</span>
+    </a>
+
+    <p>Merawat lamunan menjadi karya.</p>
+
+    <p>© 2026 PANTIK.</p>
+  </footer>
+
+  <script type="module" src="archive.js"></script>
 
 </body>
 </html>
