@@ -3,12 +3,14 @@ import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 // KONFIGURASI SUPABASE
-const SUPABASE_URL = https://rmgemygszvzfzrgalmzz.supabase.co
-const SUPABASE_KEY = sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp
+const SUPABASE_URL = "https://rmgemygszvzfzrgalmzz.supabase.co";
 
+const SUPABASE_KEY = "sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp";
+
+// HUBUNGKAN SUPABASE
 const supabase = createClient(
-  SUPABASE_URL, https://rmgemygszvzfzrgalmzz.supabase.co
-  SUPABASE_KEY sb_publishable_Vb3ovB84prOZXHPRlV3ecg_yu7zgPOp
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
 // FORM LOGIN
@@ -33,7 +35,7 @@ loginForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Pastikan akun benar-benar terdaftar sebagai admin
+  // PERIKSA HAK AKSES ADMIN
   const { data: admin, error: adminError } = await supabase
     .from("admins")
     .select("user_id")
@@ -42,9 +44,11 @@ loginForm.addEventListener("submit", async (event) => {
 
   if (adminError || !admin) {
     await supabase.auth.signOut();
-    message.textContent = "Akun ini tidak memiliki akses redaksi.";
+    message.textContent = "Akun tidak memiliki akses redaksi.";
     return;
   }
+
+  message.textContent = "Login berhasil!";
 
   window.location.href = "dashboard.html";
 });
