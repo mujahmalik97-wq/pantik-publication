@@ -4,10 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Dasbor Redaksi — PANTIK</title>
-  <link rel="stylesheet" href="../style.css">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -16,10 +19,29 @@
       font-family: Arial, sans-serif;
     }
 
+    button {
+      padding: 13px 19px;
+      border: 1px solid #171717;
+      background: #f5d52e;
+      color: #171717;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: .8;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
     .dashboard {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: auto;
-      padding: 35px 22px;
+      padding: 35px 25px 70px;
     }
 
     .topbar {
@@ -27,59 +49,97 @@
       justify-content: space-between;
       align-items: center;
       gap: 15px;
-      border-bottom: 2px solid #171717;
       padding-bottom: 22px;
+      border-bottom: 2px solid #171717;
     }
 
     .brand {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 900;
+      letter-spacing: -2px;
     }
 
-    .brand span { color: #e3c000; }
+    .brand span {
+      color: #e3c000;
+    }
 
-    button {
-      padding: 12px 18px;
-      border: 1px solid #171717;
-      background: #f5d52e;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .visit {
+      color: #171717;
+      text-decoration: none;
+      font-size: 12px;
       font-weight: bold;
-      cursor: pointer;
     }
 
-    .intro { margin: 45px 0 30px; }
+    .intro {
+      margin: 55px 0 35px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
 
     .intro h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      margin: 0 0 10px;
+      font-size: clamp(40px, 7vw, 70px);
+      letter-spacing: -3px;
+      margin: 12px 0;
     }
 
-    .intro p { color: #666; }
+    .intro p:last-child {
+      color: #666;
+      line-height: 1.7;
+    }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
-      margin-bottom: 35px;
+      margin-bottom: 55px;
     }
 
     .stat {
-      border: 1px solid #171717;
-      padding: 22px;
+      padding: 25px;
       background: white;
+      border: 1px solid #dedbd0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
     .stat strong {
       display: block;
-      font-size: 38px;
-      margin-top: 10px;
+      font-size: 48px;
+      margin-top: 15px;
+      letter-spacing: -2px;
     }
 
-    .toolbar {
+    .section-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 25px;
+      margin: 0 0 8px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: #777;
+      font-size: 13px;
     }
 
     .work-list {
@@ -91,81 +151,159 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      padding: 20px;
+      gap: 20px;
+      padding: 22px;
       background: white;
-      border: 1px solid #ddd;
+      border: 1px solid #dedbd0;
     }
 
-    .work h3 { margin: 0 0 7px; }
-
-    .work small { color: #777; }
-
-    .status {
-      display: inline-block;
-      padding: 5px 9px;
-      background: #f5d52e;
-      font-size: 12px;
-      font-weight: bold;
+    .work h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
     }
 
-    .empty {
-      padding: 35px;
-      background: white;
-      text-align: center;
+    .work small {
       color: #777;
     }
 
+    .work p {
+      margin: 10px 0 0;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #f5d52e;
+      color: #171717;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .empty {
+      padding: 45px 20px;
+      background: white;
+      border: 1px dashed #bbb;
+      text-align: center;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 65px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      font-size: 11px;
+      color: #888;
+    }
+
     @media (max-width: 650px) {
-      .stats { grid-template-columns: 1fr; }
-      .toolbar, .work { align-items: flex-start; flex-direction: column; }
+      .dashboard {
+        padding: 25px 16px 50px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        padding: 18px;
+      }
+
+      .stat strong {
+        font-size: 38px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .work {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .intro {
+        margin-top: 40px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <main class="dashboard">
+
     <header class="topbar">
       <div class="brand">PANTIK<span>.</span></div>
-      <button id="logout">KELUAR ↗</button>
+
+      <div class="top-actions">
+        <a class="visit" href="../index.html">
+          LIHAT WEBSITE ↗
+        </a>
+        <button id="logout">KELUAR ↗</button>
+      </div>
     </header>
 
     <section class="intro">
-      <p>RUANG KERJA / REDAKSI</p>
+      <p class="eyebrow">RUANG KERJA / REDAKSI</p>
       <h1>Dasbor Redaksi.</h1>
       <p>Tempat merawat gagasan sebelum menjadi karya.</p>
     </section>
 
     <section class="stats">
+
       <div class="stat">
-        TOTAL KARYA
+        <div class="stat-label">TOTAL KARYA</div>
         <strong id="total-karya">0</strong>
       </div>
+
       <div class="stat">
-        DRAF
+        <div class="stat-label">DRAF</div>
         <strong id="total-draf">0</strong>
       </div>
+
       <div class="stat">
-        TERBIT
+        <div class="stat-label">TELAH TERBIT</div>
         <strong id="total-terbit">0</strong>
       </div>
+
     </section>
 
     <section>
-      <div class="toolbar">
+
+      <div class="section-heading">
         <div>
-          <h2>Arsip Karya</h2>
+          <h2>Arsip Karya.</h2>
           <p>Kelola tulisan dan karya PANTIK.</p>
         </div>
-        <button id="tambah-karya">+ TAMBAH KARYA</button>
+
+        <button id="tambah-karya">
+          + TAMBAH KARYA
+        </button>
       </div>
 
       <div class="work-list" id="work-list">
-        <div class="empty">Memuat arsip karya...</div>
+        <div class="empty">
+          Memuat arsip karya...
+        </div>
       </div>
+
     </section>
+
+    <footer>
+      PANTIK — SPACE FOR IDEAS AND MOVEMENT
+    </footer>
+
   </main>
 
   <script type="module" src="dashboard.js"></script>
+
 </body>
 </html>
